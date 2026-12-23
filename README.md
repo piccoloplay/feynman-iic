@@ -17,7 +17,7 @@ The site is static and has no external dependencies. To see it locally:
 python3 -m http.server
 ```
 
-then open <http://localhost:8000>. To publish it with GitHub Pages: Settings, Pages, "Deploy from a branch", branch `main`,
+then open <http://localhost:8000>. The site is published with GitHub Pages; to publish a copy: Settings, Pages, "Deploy from a branch", branch `main`,
 folder `/ (root)`.
 
 `files.json` lists the files that the "Download everything" button collects. After adding or removing files run
