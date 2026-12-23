@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Silviu Robert Plesoiu, a.k.a. piccoloplay bunnyboy">
+<title>Il diagramma IIc, ricavato dalle regole di Feynman</title>
+<meta name="description" content="Una risposta alla sfida di verifica matematica del diagramma di Feynman IIc: derivazione in forma chiusa, controllo indipendente, codice.">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="bar" aria-label="Sito">
+  <a href="#challenge">La sfida</a><a href="#derivation">Derivazione</a><a href="#integral">L'integrale</a><a href="#requirements">Requisiti</a><a href="#limits">Limiti</a><a href="#files">File</a>
+  <a class="lang" href="index.html" lang="en">English</a>
+</nav>
+
+<header class="open">
+  <div>
+    <h1>Il diagramma IIc, ricavato dalle regole di Feynman</h1>
+    <p class="lead">Il valore del 1957 è confermato. Esce in forma chiusa dall'ampiezza di partenza, e di nuovo da un secondo calcolo indipendente in quattro dimensioni.</p>
+    <p class="by">Silviu Robert Plesoiu, a.k.a. piccoloplay bunnyboy</p>
+    <div class="answer">
+      $$\mathrm{IIc}=-\tfrac{67}{24}+\tfrac{\pi^2}{18}+\tfrac{\pi^2}{3}\ln2-\tfrac12\zeta(3)$$
+      <p class="value num">−0,564 020 941 344 683</p>
+      <p class="unit">Parte finita, in unità $(\alpha/\pi)^2$. Il contributo completo contiene anche $-\tfrac12\ln(\lambda^2/m^2)$, che si cancella con il diagramma IId.</p>
+    </div>
+    <div class="row">
+      <button class="btn main" type="button" data-download aria-describedby="dl1" data-busy="Raccolgo i file…" data-done="Salvato feynman-iic.zip: {n} file, {mb} MB." data-error="Non è stato possibile raccogliere i file. La pagina va aperta da un server web, non dal disco.">Scarica tutto</button>
+      <a class="btn" href="iic-report.pdf">Derivazione completa (PDF)</a>
+    </div>
+    <p class="status" id="dl1" role="status"></p>
+  </div>
+
+  <figure data-figure="diagram">
+    <div class="stage graph">
+      <img src="assets/diagram.png" alt="Il diagramma IIc in tre dimensioni: la linea dell'elettrone piegata nel campo esterno, un fotone che unisce le due gambe e un secondo fotone ad arco sopra il punto in cui il primo viene emesso." width="1272" height="1200">
+      <canvas tabindex="0" role="img" aria-label="Il diagramma IIc come oggetto solido. Si ruota trascinando o con le frecce."></canvas>
+      <div class="labels"></div>
+    </div>
+    <div class="seg gl-only" role="group" aria-label="Grafico mostrato">
+      <button type="button" data-graph="schwinger" aria-pressed="false">Un loop</button><button type="button" data-graph="IIc" aria-pressed="true">IIc</button><button type="button" data-graph="mirror" aria-pressed="false">Speculare</button><button type="button" data-graph="IId" aria-pressed="false">IId</button>
+    </div>
+    <div class="read" data-read aria-live="polite"><strong>Diagramma IIc</strong><p>Un secondo fotone corregge il vertice in cui viene emesso il primo.</p></div>
+    <script type="application/json">
+    {"graphs":{
+      "schwinger":{"name":"Un loop: il grafico di Schwinger","tex":"F_2^{(1)}(0)=\\dfrac{\\alpha}{2\\pi}","text":"Un solo fotone unisce le due gambe. IIc e IId sono correzioni inserite in questo grafico."},
+      "IIc":{"name":"Diagramma IIc","tex":"\\dfrac{\\text{traccia}}{D_1\\,D_2^2\\,D_3\\,D_4\\,D_5}","text":"Un secondo fotone corregge il vertice in cui viene emesso il primo. Tocca una linea per vederne il fattore; trascina per girare il grafico."},
+      "mirror":{"name":"Il grafico speculare","tex":"\\mathrm{IIc}=2\\times\\text{un grafico}","text":"La stessa correzione all'altro capo del primo fotone. Dà lo stesso contributo, e il IIc è la somma dei due."},
+      "IId":{"name":"Diagramma IId","tex":"\\dfrac{\\text{traccia}}{D_1\\,D_2^3\\,D_3\\,D_4}","text":"Il secondo fotone parte e arriva sulla stessa linea interna: un'autoenergia invece di una correzione di vertice. Porta il logaritmo infrarosso opposto."}},
+     "lines":{
+      "k":{"name":"Primo fotone, impulso k","tex":"D_1=k^2","text":"Unisce le due gambe. Nel gauge di Feynman il suo fattore è −i g/k²."},
+      "l":{"name":"Secondo fotone, impulso l","tex":"D_3=l^2","text":"La correzione inserita. A bassi impulsi è regolata da una piccola massa λ del fotone."},
+      "q":{"name":"Campo esterno, impulso q","tex":"q=p_2-p_1","text":"Il campo in cui si misura il momento magnetico. L'ampiezza si sviluppa al primo ordine in q, quello che contiene F₂(0)."},
+      "p1":{"name":"Elettrone entrante","tex":"p_1=p-\\tfrac q2,\\qquad p_1^2=m^2=1","text":"Sul guscio di massa. L'elettrone sale da questa gamba."},
+      "p2":{"name":"Elettrone uscente","tex":"p_2=p+\\tfrac q2,\\qquad p_2^2=m^2=1","text":"Sul guscio di massa. L'elettrone esce da questa gamba."},
+      "p1l":{"name":"Elettrone con il solo l in volo","tex":"D_5=l^2-2p\\cdot l","text":"Il tratto tra l'emissione del secondo fotone e quella del primo, scritto a q = 0."},
+      "p2l":{"name":"Elettrone con il solo l in volo","tex":"D_5=l^2-2p\\cdot l","text":"Il primo fotone è già riassorbito, il secondo no. Scritto a q = 0."},
+      "p1kl":{"name":"Elettrone con entrambi i fotoni in volo","tex":"D_4=(k+l)^2-2p\\cdot(k+l)","text":"L'unica linea che porta entrambi gli impulsi. Scritta a q = 0."},
+      "p2kl":{"name":"Elettrone con entrambi i fotoni in volo","tex":"D_4=(k+l)^2-2p\\cdot(k+l)","text":"L'unica linea che porta entrambi gli impulsi. Scritta a q = 0."},
+      "p1k":{"name":"Elettrone con il solo k in volo, prima del campo","tex":"D_2=k^2-2p\\cdot k","text":"A q = 0 ha lo stesso denominatore della linea dall'altra parte del campo, quindi D₂ compare più di una volta."},
+      "p2k":{"name":"Elettrone con il solo k in volo, dopo il campo","tex":"D_2=k^2-2p\\cdot k","text":"A q = 0 ha lo stesso denominatore della linea dall'altra parte del campo, quindi D₂ compare più di una volta."}}}
+    </script>
+  </figure>
+</header>
+
+<main>
+<section class="part" id="challenge">
+  <h2>La sfida</h2>
+  <div>
+    <p>Nel 1950 la correzione a due loop al momento magnetico dell'elettrone fu calcolata per la prima volta. Al diagramma IIc fu assegnato −3,18. Nel 1957 il valore fu corretto in −0,564 e il totale si ridusse di nove volte. Secondo la sfida, nessuno dei due calcoli è mai stato documentato passo per passo.</p>
+    <p>La sfida chiede quei passaggi: partire dall'ampiezza della QED, dichiarare ogni convenzione, arrivare al valore per via analitica e pubblicare il codice che serve a rifare il conto. Il valore di riferimento si può mettere alla prova, non dare per buono.</p>
+    <ul class="links">
+      <li><div><strong>The Mathematical Verification Challenge of Feynman Diagram IIc</strong><span>Il testo della sfida, 24 novembre 2026 (in inglese)</span></div><a class="btn" href="challenge.pdf" download="challenge-diagram-iic.pdf">Scarica il PDF</a></li>
+      <li><div><strong>The Death of QED?</strong><span>Video di uno degli autori della sfida</span></div><a class="btn" href="https://www.youtube.com/watch?v=Uvqz-T2dms4" rel="noopener">Guarda su YouTube</a></li>
+      <li><div><strong>Oppenheimer and Quantum electrodynamics (QED)</strong><span>Articolo di uno degli autori, 16 marzo 2024. Sostiene che entrambi i valori pubblicati siano stati inventati.</span></div><a class="btn" href="https://www.oliverconsa.com/2024/03/quantum-electrodynamics-qed.html" rel="noopener">Leggi l'articolo</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="part" id="result">
+  <h2>Il risultato</h2>
+  <div>
+    <div class="scroll"><table>
+      <thead><tr><th>Parte finita, unità $(\alpha/\pi)^2$</th><th class="num">IIc</th><th class="num">IId</th><th class="num">IIc + IId</th></tr></thead>
+      <tbody>
+        <tr class="hit"><td>Forma chiusa, dall'ampiezza</td><td class="num">−0,564 020 941 345</td><td class="num">−0,089 978 022 283</td><td class="num">−0,653 998 963 627</td></tr>
+        <tr><td>Seconda strada, quattro dimensioni, numerica</td><td class="num">−0,564 020 941 3</td><td class="num">−0,089 978 022 3</td><td class="num">−0,653 998 963 6</td></tr>
+        <tr><td>Pubblicato nel 1957</td><td class="num">−0,564 020 941 345</td><td class="num"></td><td class="num">−0,653 998 963 627</td></tr>
+        <tr class="out"><td>Pubblicato nel 1950</td><td class="num">−3,176 896 247</td><td class="num"></td><td class="num"></td></tr>
+      </tbody>
+    </table></div>
+    $$\mathrm{IId}=+\tfrac12\ln\tfrac{\lambda^2}{m^2}+\tfrac{11}{24}-\tfrac{\pi^2}{18}\qquad\qquad \mathrm{IIc}+\mathrm{IId}=-\tfrac73+\tfrac{\pi^2}{3}\ln2-\tfrac12\zeta(3)$$
+    <p>L'accordo con il 1957 è esatto, coefficiente per coefficiente: $-\tfrac{67}{24}$, $\tfrac1{18}$, $\tfrac13$, $-\tfrac12$. La massa $\lambda$ del fotone sparisce dalla somma.</p>
+  </div>
+</section>
+
+<section class="part" id="derivation">
+  <h2>La derivazione in sette passi</h2>
+  <div>
+    <p style="margin-bottom:1.6rem">Gauge di Feynman, schema on-shell, $m=1$, $d=4-2\varepsilon$. Ogni passo è svolto nella <a href="derivation.html">derivazione completa</a> (in inglese).</p>
+    <ol class="steps">
+      <li><h3>Scrivere l'ampiezza</h3><p>Le matrici gamma percorrono la linea dell'elettrone all'indietro. Il primo fotone porta $\htmlClass{ck}{k}$, il secondo $\htmlClass{cl}{l}$.</p>
+        $$\int\!\!\int\frac{\htmlClass{ck}{\gamma^\alpha}(\sp{}_2-\htmlClass{ck}{\sk}+1)\gamma^\mu(\sp{}_1-\htmlClass{ck}{\sk}+1)\htmlClass{cl}{\gamma^\beta}(\sp{}_1-\htmlClass{ck}{\sk}-\htmlClass{cl}{\sl}+1)\htmlClass{ck}{\gamma_\alpha}(\sp{}_1-\htmlClass{cl}{\sl}+1)\htmlClass{cl}{\gamma_\beta}}{D_1\,D_2^2\,D_3\,D_4\,D_5}$$</li>
+      <li><h3>Proiettare sul fattore di forma magnetico</h3><p>Due tracce isolano $F_2(0)$, la parte lineare in $q$. L'ampiezza diventa una somma di 45 integrali scalari con coefficienti razionali in $d$.</p></li>
+      <li><h3>Ridurre a tre integrali</h3><p>L'integrazione per parti lega i 45 integrali in modo esatto. Ne restano tre: $T$ e $S$, prodotti di funzioni Gamma, e $N$, finito in quattro dimensioni.</p></li>
+      <li><h3>Dimostrare l'unica costante difficile</h3><p>$N$ è l'unica origine di $\pi^2\ln2$ e $\zeta(3)$. I parametri di Feynman lo portano a un integrale doppio, poi a un dilogaritmo, poi a valori noti.</p>
+        $$-N=\int_0^1\!\!\int_0^1\frac{\ln x\,\ln y}{(1-xy)(x+y-2xy)}\,dx\,dy=\pi^2\ln2-\tfrac32\zeta(3)$$</li>
+      <li><h3>Sottrarre la correzione alla carica</h3><p>Il vertice interno contiene $L$, il suo valore sul guscio di massa. $L$ è fissato dal grafico a un loop e fa già parte della carica misurata.</p>
+        $$\underbrace{\frac2\varepsilon-\frac{19}3+\frac{4\pi^2}9+\frac83\Big(\pi^2\ln2-\frac32\zeta(3)\Big)}_{\text{grafico nudo}}-\underbrace{\Big(\frac2\varepsilon+16+4\ln\frac{\lambda^2}{m^2}\Big)}_{L\,F_2^{(1)}}$$</li>
+      <li><h3>Raccogliere</h3><p>I poli si cancellano. Moltiplicando per 2, per il grafico speculare, e per $\tfrac1{16}$, per il cambio di unità, si ottiene il IIc.</p></li>
+      <li><h3>Ripetere per il IId</h3><p>L'autoenergia si sottrae per la massa e per la funzione d'onda. Per l'identità di Ward la seconda sottrazione è $L$ con il segno opposto: nella somma il logaritmo si cancella.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="part" id="integral">
+  <h2>L'integrale, nodo per nodo</h2>
+  <div>
+    <p>La seconda strada integra l'ampiezza sottratta direttamente in quattro dimensioni, nella forma dell'Eq. 42 del 1950. Non usa né regolarizzazione dimensionale né riduzione. La somma qui sotto è quel calcolo.</p>
+    <p>Ogni gaussiana è un nodo della quadratura. La posizione è il punto $(\htmlClass{ck}{K},\htmlClass{cl}{u},\htmlClass{cl}{v})$, la grandezza è quella della cella del nodo, l'opacità è il contributo che aggiunge lungo la linea di vista. Il <span class="plus">blu</span> aggiunge, il <span class="minus">rosso</span> toglie.</p>
+  </div>
+  <figure class="cloud full" data-figure="cloud">
+    <div class="grid">
+      <div class="stage box">
+        <img src="assets/cloud.png" alt="Una nuvola di gaussiane in una scatola con assi K, u e v. Quasi tutte sono blu, addensate a u piccolo; poche, rosse, stanno a K più grande." width="1296" height="800">
+        <canvas tabindex="0" role="img" aria-label="Nuvola dei contributi al IIc. Si ruota trascinando o con le frecce."></canvas>
+        <svg class="frame" aria-hidden="true"></svg>
+        <span class="axis ck" data-axis="K">K, primo fotone</span><span class="axis" data-axis="K0">0</span><span class="axis" data-axis="K1">∞</span>
+        <span class="axis cl" data-axis="u">u</span><span class="axis cl" data-axis="v">v</span>
+      </div>
+      <div>
+        <dl class="readout">
+          <dt>Integrato fino a K =</dt><dd class="num" data-out="k">∞</dd>
+          <dt>Somma E</dt><dd class="num" data-out="e">5,4878</dd>
+          <dt>(E − 10) / 8</dt><dd class="num big" data-out="v">−0,564021</dd>
+        </dl>
+        <div class="scrub">
+          <svg class="curve" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <input type="range" min="0" max="1000" value="1000" aria-label="Estremo superiore di K">
+          <button class="btn" type="button" data-play data-stop="Ferma">Integra da K = 0</button>
+        </div>
+      </div>
+    </div>
+    <figcaption>La nuvola mostra i 6637 nodi più grandi su 106&nbsp;641, il 98,5% della somma in valore assoluto; il valore che scorre li usa tutti. I contributi positivi danno 5,847, i negativi −0,359. Il 10 è la parte finita del termine con la massa del fotone, svolta a mano; l'8 converte le unità e conta il grafico speculare. $K$ è l'impulso euclideo del primo fotone in unità di $m$, disegnato come $K/(1+K)$; $u$ e $v$ sono i parametri di Feynman del loop interno. L'angolo è già sommato.</figcaption>
+  </figure>
+</section>
+
+<section class="part" id="requirements">
+  <h2>I sei requisiti</h2>
+  <div><div class="scroll"><table>
+    <thead><tr><th>Richiesta</th><th>Risposta</th><th>Dove</th></tr></thead>
+    <tbody>
+      <tr><td>Partire dal diagramma e collegarlo all'Eq. 42</td><td>Ampiezza dalle regole di Feynman. Sottraendo il valore on-shell del vertice interno si ottiene la forma dell'Eq. 42, con $K_\nu$ ricostruito.</td><td><a href="derivation.html#eq42">Sezione 8</a>, <a href="code.html#amplitudes.frm"><code>amplitudes.frm</code></a>, <a href="code.html#four_dim.frm"><code>four_dim.frm</code></a></td></tr>
+      <tr><td>Documentare passaggi e convenzioni</td><td>Le convenzioni documentate e quelle ricostruite sono elencate a parte.</td><td><a href="derivation.html#conventions">Sezione 1</a></td></tr>
+      <tr><td>Risultato analitico</td><td>Forma chiusa. Ogni polo si cancella, altrimenti il programma si ferma.</td><td><a href="derivation.html#iic">Sezione 6</a>, <a href="code.html#derive.py"><code>derive.py</code></a></td></tr>
+      <tr><td>Cancellazione infrarossa e somma IIc + IId</td><td>$-\tfrac12\ln\lambda^2$ contro $+\tfrac12\ln\lambda^2$. I due grafici sono calcolati separatamente.</td><td><a href="derivation.html#iid">Sezione 7</a></td></tr>
+      <tr><td>Indipendenza</td><td>I valori di riferimento compaiono solo nel confronto finale. Nessun grafico è ottenuto per differenza da un totale.</td><td><a href="code.html#results.txt"><code>results.txt</code></a>, parte 4</td></tr>
+      <tr><td>Riproducibilità</td><td>Codice, dati di ingresso, risultati intermedi, versioni. Gira in meno di un minuto.</td><td><a href="#files">File</a></td></tr>
+    </tbody>
+  </table></div></div>
+</section>
+
+<section class="part" id="questions">
+  <h2>Le domande dell'articolo del 2024</h2>
+  <div>
+    <h3>Il risultato è infinito?</h3>
+    <p>Il grafico nudo sì. Quello che si sottrae però non è regolabile: è la correzione alla carica a un loop, calcolata con le stesse regole. Nella strada in quattro dimensioni la sottrazione si fa prima di integrare, e di infiniti non ne compare nessuno. Se la rinormalizzazione sia un fondamento soddisfacente è un'altra domanda, che questo conto non decide.</p>
+    <h3 style="margin-top:1.4rem">Quali dati sperimentali servono?</h3>
+    <p>Nessuno. IIc + IId è un numero puro: la massa dell'elettrone si semplifica e nel codice vale 1. L'esperimento entra solo quando si moltiplica il coefficiente per $(\alpha/\pi)^2$.</p>
+    <h3 style="margin-top:1.4rem">Il valore del 1957 poteva essere inventato?</h3>
+    <p>Un valore aggiustato su un esperimento può azzeccare qualche cifra del totale, non i quattro coefficienti razionali di un singolo grafico. Il rilievo sulla documentazione resta valido: questo lavoro mostra che il risultato è giusto, non come fu ottenuto nel 1957.</p>
+  </div>
+</section>
+
+<section class="part" id="limits">
+  <h2>Che cosa resta aperto</h2>
+  <div><ul class="plain">
+    <li>Nessun fisico ha rivisto questa derivazione. È stata prodotta da un assistente IA.</li>
+    <li>Il valore del 1957 era scritto nella sfida, quindi noto dall'inizio. Il codice non lo usa, ma il calcolo non è stato fatto alla cieca.</li>
+    <li>Il numeratore $K_\nu$ dell'Eq. 42 è ricostruito, perché la sfida non lo definisce. È la scelta che rende l'Eq. 42 uguale all'ampiezza di Feynman sottratta.</li>
+    <li>Gli articoli del 1950 e del 1957 non sono stati consultati. Le loro formule vengono dal testo della sfida.</li>
+    <li>L'errore commesso nel 1950 non è stato individuato: l'obiettivo storico facoltativo resta aperto.</li>
+  </ul></div>
+</section>
+
+<section class="part" id="files">
+  <h2>File</h2>
+  <div>
+    <ul class="links" style="margin-top:0">
+      <li><div><strong>Tutto</strong><span>Questo sito, la relazione, la sfida e il codice, pronti per una nuova repository</span></div><button class="btn main" type="button" data-download aria-describedby="dl2" data-busy="Raccolgo i file…" data-done="Salvato feynman-iic.zip: {n} file, {mb} MB." data-error="Non è stato possibile raccogliere i file. La pagina va aperta da un server web, non dal disco.">Scarica tutto</button></li>
+      <li><div><strong>Derivazione completa</strong><span>Ogni passaggio, dall'ampiezza alle costanti (in inglese)</span></div><div class="row"><a class="btn" href="iic-report.pdf">PDF</a><a class="btn" href="derivation.html">Pagina web</a></div></li>
+      <li><div><strong>Uscita del calcolo</strong><span>Coefficienti esatti, grafici nudi, controtermini, confronti</span></div><div class="row"><a class="btn" href="code.html#results.txt">Forma chiusa</a><a class="btn" href="code.html#check_4d.txt">Seconda strada</a></div></li>
+      <li><div><strong>Codice</strong><span>FORM per le tracce, Python per il resto</span></div><a class="btn" href="code.html">Leggi il codice</a></li>
+    </ul>
+    <p class="status" id="dl2" role="status"></p>
+<pre><code>cd code
+pip install -r requirements.txt
+form amplitudes.frm &amp;&amp; form four_dim.frm    # tracce; facoltativo, l'uscita è in data/
+python3 derive.py                           # forma chiusa
+python3 constant.py                         # la costante, passo per passo
+python3 check_4d.py                         # seconda strada, quattro dimensioni</code></pre>
+  </div>
+</section>
+</main>
+
+<footer><p>Presentato da Silviu Robert Plesoiu, a.k.a. piccoloplay bunnyboy. Derivazione, codice e testi sono stati prodotti con un assistente IA (Claude, di Anthropic). Caratteri: STIX Two Text e Libre Franklin (SIL OFL). Formule: KaTeX (MIT). Il PDF della sfida appartiene ai suoi autori.</p></footer>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/cloud-data.js"></script>
+<script src="assets/gl.js"></script>
+<script src="assets/diagram.js"></script>
+<script src="assets/cloud.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

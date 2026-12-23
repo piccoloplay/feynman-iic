@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagram IIc: code</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.view { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 1.5rem clamp(1.2rem, 3vw, 2.5rem); padding: 1rem 0 3rem; }
+.view h1 { font-size: 2.2rem; margin-bottom: 1rem; }
+.view nav a { display: block; padding: .55rem .7rem; color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); }
+.view nav a:hover { background: var(--soft); } .view nav a[aria-current] { background: var(--ink); color: var(--paper); }
+.view nav span { display: block; font: 400 .88rem/1.4 var(--ui); opacity: .8; }
+.view pre { margin: 0; max-width: none; font-size: .92rem; } .view .head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .8rem; }
+.view .head strong { font: 600 1.05rem/1.3 ui-monospace, Menlo, Consolas, monospace; }
+@media (max-width: 56rem) { .view { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="bar" aria-label="Site"><a href="index.html">Diagram IIc</a><a href="derivation.html">Full derivation</a></nav>
+<div class="view">
+  <div><h1>Code</h1>
+    <nav aria-label="Files">
+      <a href="#README.md"><code>README.md</code><span>How to run it</span></a>
+      <a href="#amplitudes.frm"><code>amplitudes.frm</code><span>Amplitudes, traces, projection</span></a>
+      <a href="#ibp.py"><code>ibp.py</code><span>Exact reduction by parts</span></a>
+      <a href="#derive.py"><code>derive.py</code><span>Integrals, counterterms, results</span></a>
+      <a href="#results.txt"><code>results.txt</code><span>Its output</span></a>
+      <a href="#constant.py"><code>constant.py</code><span>The constant, step by step</span></a>
+      <a href="#constant.txt"><code>constant.txt</code><span>Its output</span></a>
+      <a href="#four_dim.frm"><code>four_dim.frm</code><span>Subtracted integrands, d = 4</span></a>
+      <a href="#check_4d.py"><code>check_4d.py</code><span>Second route, numerical</span></a>
+      <a href="#check_4d.txt"><code>check_4d.txt</code><span>Its output</span></a>
+      <a href="#cloud.py"><code>cloud.py</code><span>Data of the cloud on the site</span></a>
+      <a href="#requirements.txt"><code>requirements.txt</code><span>Python packages</span></a>
+    </nav></div>
+  <div><div class="head"><strong id="name"></strong><a class="btn" id="raw" download>Download file</a></div><pre tabindex="0"><code id="text">Loading…</code></pre></div>
+</div>
+</div>
+<script>
+const links = [...document.querySelectorAll(".view nav a")];
+async function show(jump) {
+  const n = links.some((a) => a.hash === location.hash) ? location.hash.slice(1) : "README.md", text = document.getElementById("text");
+  links.forEach((a) => a.hash === "#" + n ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  document.getElementById("name").textContent = n; document.getElementById("raw").href = "code/" + n;
+  try { const r = await fetch("code/" + n); if (!r.ok) throw 0; text.textContent = await r.text(); }
+  catch { text.textContent = "The file could not be read. Open the page from a web server, or look in the folder code/."; }
+  if (jump) document.getElementById("name").scrollIntoView({ block: "center" });
+}
+addEventListener("hashchange", () => show(true)); show(false);
+</script>
+</body>
+</html>

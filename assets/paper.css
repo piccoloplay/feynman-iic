@@ -1,0 +1,20 @@
+/* derivation.html and its PDF */
+.paper { max-width: 56rem; }
+.paper header { padding: 1rem 0 2rem; } .paper h1 { font-size: clamp(2rem, 4.6vw, 3rem); }
+.paper .unit { margin-top: .9rem; font: 400 .97rem/1.5 var(--ui); color: var(--muted); max-width: 40rem; }
+.paper section { padding: 0 0 2.4rem; } .paper h2 { margin: 0 0 .9rem; } .paper section > h3 { margin: 1.5rem 0 .6rem; }
+.paper p, .paper ul.plain { max-width: 44rem; } .paper ol.steps { margin-top: 1rem; max-width: none; } .paper ol.steps > li { padding-bottom: 1.1rem; }
+.paper p + ul.plain, .paper p + ol.steps { margin-top: 1rem; }
+.still { margin-top: 1.6rem; max-width: 34rem; } .still img { width: 100%; height: auto; display: block; }
+@media print {
+  @page { size: A4; margin: 19mm 18mm 20mm; }
+  :root { --paper: #fff; --sheet: #fff; }
+  body { font-size: 10.6pt; line-height: 1.42; } .wrap { padding: 0; max-width: none; } .bar { display: none; }
+  .paper h1 { font-size: 23pt; } .paper h2 { font-size: 15pt; margin-bottom: 5pt; } .paper h3 { font-size: 11.5pt; }
+  .paper header { padding: 0 0 12pt; } .paper section { padding-bottom: 13pt; } .paper p, .paper ul.plain, table { max-width: none; }
+  h2, h3 { break-after: avoid; } .katex-display, tr, table, figure, ol.steps > li, ul.plain li { break-inside: avoid; } .katex-display { overflow: visible; margin: 5pt 0 7pt; }
+  p:has(+ .katex-display) { break-after: avoid; }
+  ol.steps > li { padding: 0 0 5pt 17pt; } ol.steps > li::before { font-size: 10pt; }
+  .katex { font-size: 1.02em; } .wide .katex { font-size: .98em; } table { font-size: 9.6pt; } th, td { padding: 3pt 9pt 3pt 0; } .still { max-width: 10cm; } figcaption, .paper .unit { font-size: 9pt; } a { color: inherit; text-decoration: none; }
+  ul.plain li { margin-bottom: 3pt; }
+}

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Silviu Robert Plesoiu, a.k.a. piccoloplay bunnyboy">
+<title>Diagram IIc, derived from the Feynman rules</title>
+<meta name="description" content="An answer to the Mathematical Verification Challenge of Feynman Diagram IIc: closed-form derivation, independent check, code.">
+<link rel="alternate" hreflang="it" href="it.html">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="bar" aria-label="Site">
+  <a href="#challenge">Challenge</a><a href="#derivation">Derivation</a><a href="#integral">The integral</a><a href="#requirements">Requirements</a><a href="#limits">Limits</a><a href="#files">Files</a>
+  <a class="lang" href="it.html" lang="it">Italiano</a>
+</nav>
+
+<header class="open">
+  <div>
+    <h1>Diagram IIc, derived from the Feynman rules</h1>
+    <p class="lead">The 1957 value is confirmed. It comes out in closed form from the original amplitude, and again from a second, independent calculation in four dimensions.</p>
+    <p class="by">Silviu Robert Plesoiu, a.k.a. piccoloplay bunnyboy</p>
+    <div class="answer">
+      $$\mathrm{IIc}=-\tfrac{67}{24}+\tfrac{\pi^2}{18}+\tfrac{\pi^2}{3}\ln2-\tfrac12\zeta(3)$$
+      <p class="value num">−0.564 020 941 344 683</p>
+      <p class="unit">Finite part, in units of $(\alpha/\pi)^2$. The full contribution also contains $-\tfrac12\ln(\lambda^2/m^2)$, which cancels against diagram IId.</p>
+    </div>
+    <div class="row">
+      <button class="btn main" type="button" data-download aria-describedby="dl1" data-busy="Collecting the files…" data-done="feynman-iic.zip saved: {n} files, {mb} MB." data-error="The files could not be collected. The page must be opened from a web server, not from disk.">Download everything</button>
+      <a class="btn" href="iic-report.pdf">Full derivation (PDF)</a>
+    </div>
+    <p class="status" id="dl1" role="status"></p>
+  </div>
+
+  <figure data-figure="diagram">
+    <div class="stage graph">
+      <img src="assets/diagram.png" alt="Diagram IIc in three dimensions: an electron line bent at the external field, one photon joining its two legs and a second photon arching over the point where the first one is emitted." width="1272" height="1200">
+      <canvas tabindex="0" role="img" aria-label="Diagram IIc as a solid object. Drag, or use the arrow keys, to turn it."></canvas>
+      <div class="labels"></div>
+    </div>
+    <div class="seg gl-only" role="group" aria-label="Graph shown">
+      <button type="button" data-graph="schwinger" aria-pressed="false">One loop</button><button type="button" data-graph="IIc" aria-pressed="true">IIc</button><button type="button" data-graph="mirror" aria-pressed="false">Mirror image</button><button type="button" data-graph="IId" aria-pressed="false">IId</button>
+    </div>
+    <div class="read" data-read aria-live="polite"><strong>Diagram IIc</strong><p>A second photon corrects the vertex where the first one is emitted.</p></div>
+    <script type="application/json">
+    {"graphs":{
+      "schwinger":{"name":"One loop: Schwinger's graph","tex":"F_2^{(1)}(0)=\\dfrac{\\alpha}{2\\pi}","text":"A single photon joins the two legs. IIc and IId are corrections inserted in this graph."},
+      "IIc":{"name":"Diagram IIc","tex":"\\dfrac{\\text{trace}}{D_1\\,D_2^2\\,D_3\\,D_4\\,D_5}","text":"A second photon corrects the vertex where the first one is emitted. Tap a line to see its factor; drag to turn the graph."},
+      "mirror":{"name":"The mirror image","tex":"\\mathrm{IIc}=2\\times\\text{one graph}","text":"The same correction at the other end of the first photon. It contributes the same amount, and IIc is the sum of the two."},
+      "IId":{"name":"Diagram IId","tex":"\\dfrac{\\text{trace}}{D_1\\,D_2^3\\,D_3\\,D_4}","text":"The second photon starts and ends on the same internal line: a self-energy instead of a vertex correction. It carries the opposite infrared logarithm."}},
+     "lines":{
+      "k":{"name":"First photon, momentum k","tex":"D_1=k^2","text":"It joins the two legs. In the Feynman gauge its factor is −i g/k²."},
+      "l":{"name":"Second photon, momentum l","tex":"D_3=l^2","text":"The inserted correction. Its low-momentum region is cut off by a small photon mass λ."},
+      "q":{"name":"External field, momentum q","tex":"q=p_2-p_1","text":"The field in which the magnetic moment is measured. The amplitude is expanded to first order in q, the order that contains F₂(0)."},
+      "p1":{"name":"Incoming electron","tex":"p_1=p-\\tfrac q2,\\qquad p_1^2=m^2=1","text":"On the mass shell. The electron climbs this leg."},
+      "p2":{"name":"Outgoing electron","tex":"p_2=p+\\tfrac q2,\\qquad p_2^2=m^2=1","text":"On the mass shell. The electron leaves along this leg."},
+      "p1l":{"name":"Electron with only l emitted","tex":"D_5=l^2-2p\\cdot l","text":"The line between the emission of the second photon and that of the first, written at q = 0."},
+      "p2l":{"name":"Electron with only l in flight","tex":"D_5=l^2-2p\\cdot l","text":"The first photon has been reabsorbed, the second has not. Written at q = 0."},
+      "p1kl":{"name":"Electron with both photons in flight","tex":"D_4=(k+l)^2-2p\\cdot(k+l)","text":"The only line that carries both loop momenta. Written at q = 0."},
+      "p2kl":{"name":"Electron with both photons in flight","tex":"D_4=(k+l)^2-2p\\cdot(k+l)","text":"The only line that carries both loop momenta. Written at q = 0."},
+      "p1k":{"name":"Electron with only k in flight, before the field","tex":"D_2=k^2-2p\\cdot k","text":"At q = 0 it has the same denominator as the line on the other side of the field, so D₂ appears more than once."},
+      "p2k":{"name":"Electron with only k in flight, after the field","tex":"D_2=k^2-2p\\cdot k","text":"At q = 0 it has the same denominator as the line on the other side of the field, so D₂ appears more than once."}}}
+    </script>
+  </figure>
+</header>
+
+<main>
+<section class="part" id="challenge">
+  <h2>The challenge</h2>
+  <div>
+    <p>In 1950 the two-loop correction to the electron's magnetic moment was computed for the first time. Diagram IIc was assigned −3.18. In 1957 it was corrected to −0.564, and the total shrank by a factor of nine. According to the challenge, neither calculation was ever documented step by step.</p>
+    <p>The challenge asks for those steps: start from the QED amplitude, state every convention, reach the value analytically, and publish enough code for others to repeat it. The reference value may be tested, not assumed.</p>
+    <ul class="links">
+      <li><div><strong>The Mathematical Verification Challenge of Feynman Diagram IIc</strong><span>The text of the challenge, 24 November 2026</span></div><a class="btn" href="challenge.pdf" download="challenge-diagram-iic.pdf">Download PDF</a></li>
+      <li><div><strong>The Death of QED?</strong><span>Video by one of the authors of the challenge</span></div><a class="btn" href="https://www.youtube.com/watch?v=Uvqz-T2dms4" rel="noopener">Watch on YouTube</a></li>
+      <li><div><strong>Oppenheimer and Quantum electrodynamics (QED)</strong><span>Article by one of the authors, 16 March 2024. It argues that both published values were invented.</span></div><a class="btn" href="https://www.oliverconsa.com/2024/03/quantum-electrodynamics-qed.html" rel="noopener">Read the article</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="part" id="result">
+  <h2>What comes out</h2>
+  <div>
+    <div class="scroll"><table>
+      <thead><tr><th>Finite part, units $(\alpha/\pi)^2$</th><th class="num">IIc</th><th class="num">IId</th><th class="num">IIc + IId</th></tr></thead>
+      <tbody>
+        <tr class="hit"><td>Closed form, from the amplitude</td><td class="num">−0.564 020 941 345</td><td class="num">−0.089 978 022 283</td><td class="num">−0.653 998 963 627</td></tr>
+        <tr><td>Second route, four dimensions, numerical</td><td class="num">−0.564 020 941 3</td><td class="num">−0.089 978 022 3</td><td class="num">−0.653 998 963 6</td></tr>
+        <tr><td>Published in 1957</td><td class="num">−0.564 020 941 345</td><td class="num"></td><td class="num">−0.653 998 963 627</td></tr>
+        <tr class="out"><td>Published in 1950</td><td class="num">−3.176 896 247</td><td class="num"></td><td class="num"></td></tr>
+      </tbody>
+    </table></div>
+    $$\mathrm{IId}=+\tfrac12\ln\tfrac{\lambda^2}{m^2}+\tfrac{11}{24}-\tfrac{\pi^2}{18}\qquad\qquad \mathrm{IIc}+\mathrm{IId}=-\tfrac73+\tfrac{\pi^2}{3}\ln2-\tfrac12\zeta(3)$$
+    <p>The agreement with 1957 is exact, coefficient by coefficient: $-\tfrac{67}{24}$, $\tfrac1{18}$, $\tfrac13$, $-\tfrac12$. The photon mass $\lambda$ drops out of the sum.</p>
+  </div>
+</section>
+
+<section class="part" id="derivation">
+  <h2>Derivation in seven steps</h2>
+  <div>
+    <p style="margin-bottom:1.6rem">Feynman gauge, on-shell scheme, $m=1$, $d=4-2\varepsilon$. Every step is written out in the <a href="derivation.html">full derivation</a>.</p>
+    <ol class="steps">
+      <li><h3>Write the amplitude</h3><p>The gamma matrices follow the electron line backwards. The first photon carries $\htmlClass{ck}{k}$, the second $\htmlClass{cl}{l}$.</p>
+        $$\int\!\!\int\frac{\htmlClass{ck}{\gamma^\alpha}(\sp{}_2-\htmlClass{ck}{\sk}+1)\gamma^\mu(\sp{}_1-\htmlClass{ck}{\sk}+1)\htmlClass{cl}{\gamma^\beta}(\sp{}_1-\htmlClass{ck}{\sk}-\htmlClass{cl}{\sl}+1)\htmlClass{ck}{\gamma_\alpha}(\sp{}_1-\htmlClass{cl}{\sl}+1)\htmlClass{cl}{\gamma_\beta}}{D_1\,D_2^2\,D_3\,D_4\,D_5}$$</li>
+      <li><h3>Project on the magnetic form factor</h3><p>Two traces isolate $F_2(0)$, the part linear in $q$. The amplitude becomes a sum of 45 scalar integrals with coefficients rational in $d$.</p></li>
+      <li><h3>Reduce to three integrals</h3><p>Integration by parts relates the 45 integrals exactly. Three remain: $T$ and $S$, which are products of Gamma functions, and $N$, finite in four dimensions.</p></li>
+      <li><h3>Prove the one hard constant</h3><p>$N$ is the only source of $\pi^2\ln2$ and $\zeta(3)$. Feynman parameters reduce it to a double integral, then to a dilogarithm, then to known values.</p>
+        $$-N=\int_0^1\!\!\int_0^1\frac{\ln x\,\ln y}{(1-xy)(x+y-2xy)}\,dx\,dy=\pi^2\ln2-\tfrac32\zeta(3)$$</li>
+      <li><h3>Subtract the charge correction</h3><p>The inner vertex contains $L$, its own value on the mass shell. $L$ is fixed by the one-loop graph and is already part of the measured charge.</p>
+        $$\underbrace{\frac2\varepsilon-\frac{19}3+\frac{4\pi^2}9+\frac83\Big(\pi^2\ln2-\frac32\zeta(3)\Big)}_{\text{bare graph}}-\underbrace{\Big(\frac2\varepsilon+16+4\ln\frac{\lambda^2}{m^2}\Big)}_{L\,F_2^{(1)}}$$</li>
+      <li><h3>Collect</h3><p>The poles cancel. Multiplying by 2 for the mirror image and by $\tfrac1{16}$ for the change of units gives IIc.</p></li>
+      <li><h3>Repeat for IId</h3><p>The self-energy is subtracted for the mass and for the wave function. By the Ward identity the second subtraction is $L$ with the opposite sign, so the logarithm cancels in the sum.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="part" id="integral">
+  <h2>The integral, node by node</h2>
+  <div>
+    <p>The second route integrates the subtracted amplitude directly in four dimensions, in the form of the 1950 Eq. 42. There is no dimensional regularisation and no reduction. The sum below is that calculation.</p>
+    <p>Each Gaussian is one node of the quadrature. Its position is the point $(\htmlClass{ck}{K},\htmlClass{cl}{u},\htmlClass{cl}{v})$, its size is the size of the node's cell, its opacity is the contribution it adds along the line of sight. <span class="plus">Blue</span> adds, <span class="minus">red</span> subtracts.</p>
+  </div>
+  <figure class="cloud full" data-figure="cloud">
+    <div class="grid">
+      <div class="stage box">
+        <img src="assets/cloud.png" alt="A cloud of Gaussians in a box with axes K, u and v. Most are blue, crowded at small u; a few red ones lie at larger K." width="1296" height="800">
+        <canvas tabindex="0" role="img" aria-label="Cloud of the contributions to IIc. Drag, or use the arrow keys, to turn it."></canvas>
+        <svg class="frame" aria-hidden="true"></svg>
+        <span class="axis ck" data-axis="K">K, first photon</span><span class="axis" data-axis="K0">0</span><span class="axis" data-axis="K1">∞</span>
+        <span class="axis cl" data-axis="u">u</span><span class="axis cl" data-axis="v">v</span>
+      </div>
+      <div>
+        <dl class="readout">
+          <dt>Integrated up to K =</dt><dd class="num" data-out="k">∞</dd>
+          <dt>Sum E</dt><dd class="num" data-out="e">5.4878</dd>
+          <dt>(E − 10) / 8</dt><dd class="num big" data-out="v">−0.564021</dd>
+        </dl>
+        <div class="scrub">
+          <svg class="curve" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <input type="range" min="0" max="1000" value="1000" aria-label="Upper limit of K">
+          <button class="btn" type="button" data-play data-stop="Stop">Integrate from K = 0</button>
+        </div>
+      </div>
+    </div>
+    <figcaption>The cloud draws the 6,637 largest of 106,641 nodes, 98.5% of the absolute sum; the running value uses all of them. Positive contributions add up to 5.847, negative ones to −0.359. The 10 is the finite part of the photon-mass term, done by hand; the 8 converts units and counts the mirror image. $K$ is the Euclidean momentum of the first photon in units of $m$, drawn as $K/(1+K)$; $u$ and $v$ are the Feynman parameters of the inner loop. The angle is summed.</figcaption>
+  </figure>
+</section>
+
+<section class="part" id="requirements">
+  <h2>The six requirements</h2>
+  <div><div class="scroll"><table>
+    <thead><tr><th>Asked for</th><th>Answer</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>Start from the diagram, and relate it to Eq. 42</td><td>Amplitude from the Feynman rules. Subtracting the on-shell value of the inner vertex gives the form of Eq. 42, with $K_\nu$ reconstructed.</td><td><a href="derivation.html#eq42">Section 8</a>, <a href="code.html#amplitudes.frm"><code>amplitudes.frm</code></a>, <a href="code.html#four_dim.frm"><code>four_dim.frm</code></a></td></tr>
+      <tr><td>Document steps and conventions</td><td>Documented and reconstructed conventions are listed separately.</td><td><a href="derivation.html#conventions">Section 1</a></td></tr>
+      <tr><td>Analytical result</td><td>Closed form. Every pole cancels, or the program stops.</td><td><a href="derivation.html#iic">Section 6</a>, <a href="code.html#derive.py"><code>derive.py</code></a></td></tr>
+      <tr><td>Infrared cancellation, and IIc + IId</td><td>$-\tfrac12\ln\lambda^2$ against $+\tfrac12\ln\lambda^2$. The two graphs are computed separately.</td><td><a href="derivation.html#iid">Section 7</a></td></tr>
+      <tr><td>Independence</td><td>Reference values appear only in the final comparison. No graph is obtained by difference from a total.</td><td><a href="code.html#results.txt"><code>results.txt</code></a>, part 4</td></tr>
+      <tr><td>Reproducibility</td><td>Code, inputs, intermediate results, versions. It runs in under a minute.</td><td><a href="#files">Files</a></td></tr>
+    </tbody>
+  </table></div></div>
+</section>
+
+<section class="part" id="questions">
+  <h2>Questions from the 2024 article</h2>
+  <div>
+    <h3>Is the result infinite?</h3>
+    <p>The bare graph is. What is subtracted is not adjustable, though: it is the one-loop charge correction, computed with the same rules. In the four-dimensional route the subtraction is made before integrating, and no infinity appears at any stage. Whether renormalisation is a satisfactory foundation is a separate question, which this calculation does not settle.</p>
+    <h3 style="margin-top:1.4rem">Which experimental inputs does it need?</h3>
+    <p>None. IIc + IId is a pure number: the electron mass cancels and is set to 1 in the code. Experiment enters only when the coefficient is multiplied by $(\alpha/\pi)^2$.</p>
+    <h3 style="margin-top:1.4rem">Could the 1957 value have been invented?</h3>
+    <p>A value tuned to an experiment could match a few digits of the total. It could not match the four rational coefficients of a single graph. The objection about documentation stands: this work shows that the result is right, not how it was obtained in 1957.</p>
+  </div>
+</section>
+
+<section class="part" id="limits">
+  <h2>What is not established</h2>
+  <div><ul class="plain">
+    <li>No physicist has reviewed this derivation. It was produced by an AI assistant.</li>
+    <li>The 1957 value was printed in the challenge and known from the start. The code does not use it, but the calculation was not blind.</li>
+    <li>The numerator $K_\nu$ of Eq. 42 is reconstructed, because the challenge does not define it. It is the choice that makes Eq. 42 equal to the subtracted Feynman amplitude.</li>
+    <li>The papers of 1950 and 1957 were not consulted. Their formulas are taken from the text of the challenge.</li>
+    <li>The mistake made in 1950 has not been located, so the optional historical goal is open.</li>
+  </ul></div>
+</section>
+
+<section class="part" id="files">
+  <h2>Files</h2>
+  <div>
+    <ul class="links" style="margin-top:0">
+      <li><div><strong>Everything</strong><span>This site, the report, the challenge and the code, ready for a new repository</span></div><button class="btn main" type="button" data-download aria-describedby="dl2" data-busy="Collecting the files…" data-done="feynman-iic.zip saved: {n} files, {mb} MB." data-error="The files could not be collected. The page must be opened from a web server, not from disk.">Download everything</button></li>
+      <li><div><strong>Full derivation</strong><span>Every step, from the amplitude to the constants</span></div><div class="row"><a class="btn" href="iic-report.pdf">PDF</a><a class="btn" href="derivation.html">Web page</a></div></li>
+      <li><div><strong>Output of the calculation</strong><span>Exact coefficients, bare graphs, counterterms, comparisons</span></div><div class="row"><a class="btn" href="code.html#results.txt">Closed form</a><a class="btn" href="code.html#check_4d.txt">Second route</a></div></li>
+      <li><div><strong>Code</strong><span>FORM for the traces, Python for the rest</span></div><a class="btn" href="code.html">Read the code</a></li>
+    </ul>
+    <p class="status" id="dl2" role="status"></p>
+<pre><code>cd code
+pip install -r requirements.txt
+form amplitudes.frm &amp;&amp; form four_dim.frm    # traces; optional, the output is in data/
+python3 derive.py                           # closed form
+python3 constant.py                         # the constant, step by step
+python3 check_4d.py                         # second route, four dimensions</code></pre>
+  </div>
+</section>
+</main>
+
+<footer><p>Submitted by Silviu Robert Plesoiu, a.k.a. piccoloplay bunnyboy. Derivation, code and text were produced with an AI assistant (Claude, by Anthropic). Fonts: STIX Two Text and Libre Franklin (SIL OFL). Formulas: KaTeX (MIT). The challenge PDF belongs to its authors.</p></footer>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/cloud-data.js"></script>
+<script src="assets/gl.js"></script>
+<script src="assets/diagram.js"></script>
+<script src="assets/cloud.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

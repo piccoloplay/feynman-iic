@@ -1,0 +1,12 @@
+ONELOOP =  - 4*pk + 16./3.*pow(pk,2) - 4./3.*kk;
+
+IIC =  - 32./3.*RD*pow(pk,2) + 64./3.*RD*pow(pk,3) + 32./3.*RD*kk - 52./3.*RD*kk*pk + 8*LG*pk - 32./3.*LG*pow(pk,2) + 8./3.*LG*kk - 16*u*RD*pk + 128./3.*u*RD*pow(pk,2) - 64./3.*u*RD*pow(pk,3) - 56./3.
+      *u*RD*kk + 40./3.*u*RD*kk*pk + 8*pow(u,2)*RD*pk - 16*pow(u,2)*RD*pow(pk,2) + 8*pow(u,2)*RD*kk - 64./3.*x1*RD*pow(pk,3) + 16./3.*x1*RD*kk*pk + 32./3.*x1*RD*kk*pow(pk,2) - 8./3.*x1*RD*pow(kk,2)
+       - 16./3.*x1*pow(RD,2)*pow(pk,3) + 16./3.*x1*pow(RD,2)*kk*pk + 8./3.*x1*pow(RD,2)*kk*pow(pk,2) - 8./3.*x1*pow(RD,2)*pow(kk,2) - 32./3.*x1*u*RD*pow(pk,2) + 64./3.*x1*u*RD*pow(pk,3) - 16./3.*x1*u
+      *RD*kk - 16./3.*x1*u*RD*kk*pk + 16./3.*x1*u*pow(RD,2)*pow(pk,3) - 16./3.*x1*u*pow(RD,2)*kk*pk - 8./3.*x1*u*pow(RD,2)*kk*pow(pk,2) + 8./3.*x1*u*pow(RD,2)*pow(kk,2) + 8*pow(x1,2)*RD*kk*pk - 32./3.
+      *pow(x1,2)*RD*kk*pow(pk,2) + 8./3.*pow(x1,2)*RD*pow(kk,2) + 32./3.*pow(x1,2)*pow(RD,2)*pow(pk,3) - 32./3.*pow(x1,2)*pow(RD,2)*kk*pk - 16./3.*pow(x1,2)*pow(RD,2)*kk*pow(pk,2) + 16./3.*pow(x1,2)*
+      pow(RD,2)*pow(kk,2) - 32./3.*pow(x1,2)*u*pow(RD,2)*pow(pk,3) + 32./3.*pow(x1,2)*u*pow(RD,2)*kk*pk + 16./3.*pow(x1,2)*u*pow(RD,2)*kk*pow(pk,2) - 16./3.*pow(x1,2)*u*pow(RD,2)*pow(kk,2);
+
+IID = 32./3.*LG*pow(pk,2) - 64./3.*LG*pow(pk,3) + 40./3.*LG*kk - 32./3.*LG*kk*pk + 32./3.*LG*kk*pow(pk,2) - 8./3.*LG*pow(kk,2) - 64./3.*u*LG*pow(pk,2) + 64./3.*u*LG*pow(pk,3) + 40./3.*u*LG*kk - 16./3.
+      *u*LG*kk*pk - 32./3.*u*LG*kk*pow(pk,2) + 8./3.*u*LG*pow(kk,2);
+

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Silviu Robert Plesoiu, a.k.a. piccoloplay bunnyboy">
+<title>Diagram IIc: full derivation</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/paper.css">
+</head>
+<body>
+<div class="wrap paper">
+<nav class="bar" aria-label="Site"><a href="index.html">Diagram IIc</a><a href="iic-report.pdf">PDF of this page</a><a href="code.html">Code</a></nav>
+
+<header>
+  <h1>Diagram IIc, derived from the Feynman rules</h1>
+  <p class="by">Silviu Robert Plesoiu, a.k.a. piccoloplay bunnyboy</p>
+  <p class="unit">Full derivation. An answer to The Mathematical Verification Challenge of Feynman Diagram IIc (24 November 2026). 23 December 2026.</p>
+</header>
+
+<section>
+  <p><strong>Summary.</strong> The contribution of diagram IIc to the electron's anomalous magnetic moment is computed from the two-loop QED amplitude, in closed form. In units of $(\alpha/\pi)^2$, in the Feynman gauge and the on-shell scheme with photon mass $\lambda$:</p>
+  $$\begin{aligned}
+  \mathrm{IIc}&=-\tfrac12\ln\tfrac{\lambda^2}{m^2}-\tfrac{67}{24}+\tfrac{\pi^2}{18}+\tfrac{\pi^2}{3}\ln2-\tfrac12\zeta(3)&&\text{finite part }-0.564\,020\,941\,344\,683\\[2pt]
+  \mathrm{IId}&=+\tfrac12\ln\tfrac{\lambda^2}{m^2}+\tfrac{11}{24}-\tfrac{\pi^2}{18}&&\text{finite part }-0.089\,978\,022\,282\,742\\[2pt]
+  \mathrm{IIc}+\mathrm{IId}&=-\tfrac73+\tfrac{\pi^2}{3}\ln2-\tfrac12\zeta(3)&&\phantom{\text{finite part }}-0.653\,998\,963\,627\,425
+  \end{aligned}$$
+  <p>The value published by Petermann in 1957 is confirmed in exact form. The value published by Karplus and Kroll in 1950, $-3.1769$, is excluded. A second calculation in four dimensions, with neither dimensional regularisation nor reduction, agrees to ten digits for both graphs.</p>
+  <p>The derivation was produced by an AI assistant and has not been reviewed by a physicist. Section 10 lists what remains open.</p>
+</section>
+
+<section id="conventions">
+  <h2>1. Conventions</h2>
+  <ul class="plain">
+    <li>Metric $(+,-,-,-)$, $m=1$, $d=4-2\varepsilon$, Feynman gauge.</li>
+    <li>Each loop has the measure $d^dk/(i\pi^{d/2})$ and a factor $\alpha/4\pi$. One factor $\Gamma(1+\varepsilon)(4\pi\mu^2/m^2)^\varepsilon$ per loop is taken out; it drops out of the finite combinations.</li>
+    <li>External momenta $p_1=p-q/2$ and $p_2=p+q/2$, both on the mass shell, $p\cdot q=0$. The amplitude is expanded to first order in $q$.</li>
+    <li>On-shell scheme. The infrared is regulated by a photon mass $\lambda$, which enters only through the one-loop vertex constant $L$.</li>
+    <li>The poles of the bare graphs are cancelled by the ultraviolet poles of $L$ and $\delta m$ alone, so the bare $F_2(0)$ has no infrared pole. This is why dimensional regularisation of the bare graph and a photon mass in $L$ can be used together. The second route, which uses no dimensional regularisation, confirms it.</li>
+    <li>Self-energies on the external legs enter only through $Z_2$ and give no separate contribution to $F_2(0)$.</li>
+  </ul>
+  <h3>Taken from the text of the challenge</h3>
+  <p>Gauge, photon mass, on-shell subtraction, the coefficient $-\tfrac12$ of the logarithm in IIc, and the closed forms of 1950 and 1957.</p>
+  <h3>Reconstructed, with the reason</h3>
+  <ul class="plain">
+    <li><em>The numerator $K_\nu$ of Eq. 42</em> is taken as half the numerator of the inner vertex minus its on-shell value. With this choice Eq. 42 equals the subtracted Feynman amplitude (section 8).</li>
+    <li><em>IIc is the sum of two mirror graphs.</em> With only one, the coefficient of $\ln\lambda^2$ would be $-\tfrac14$ instead of the documented $-\tfrac12$.</li>
+    <li><em>IId contains both subtractions of the self-energy,</em> mass and wave function. By the Ward identity the second one is the vertex constant $L$ with the opposite sign, so terms can move between IIc and IId only by changing $L$, and the on-shell condition fixes $L$.</li>
+  </ul>
+</section>
+
+<section id="amplitude">
+  <h2>2. Amplitude and projection</h2>
+  <p>Vertices are read along the electron line, from the outgoing end. The first photon carries $\htmlClass{ck}{k}$, the second $\htmlClass{cl}{l}$. One of the two mirror graphs is</p>
+  $$\Gamma^\mu_{\rm IIc}=\Big(\frac{\alpha}{4\pi}\Big)^2\!\!\int\!\!\frac{d^dk}{i\pi^{d/2}}\frac{d^dl}{i\pi^{d/2}}\,\frac{\htmlClass{ck}{\gamma^\alpha}(\sp{}_2-\htmlClass{ck}{\sk}+1)\gamma^\mu(\sp{}_1-\htmlClass{ck}{\sk}+1)\htmlClass{cl}{\gamma^\beta}(\sp{}_1-\htmlClass{ck}{\sk}-\htmlClass{cl}{\sl}+1)\htmlClass{ck}{\gamma_\alpha}(\sp{}_1-\htmlClass{cl}{\sl}+1)\htmlClass{cl}{\gamma_\beta}}{k^2\,l^2\,[(p_2-k)^2-1][(p_1-k)^2-1][(p_1-k-l)^2-1][(p_1-l)^2-1]}$$
+  <p>At $q=0$ the denominators become</p>
+  $$D_1=k^2,\quad D_2=k^2-2p\cdot k,\quad D_3=l^2,\quad D_4=(k+l)^2-2p\cdot(k+l),\quad D_5=l^2-2p\cdot l$$
+  <p>and all integrals belong to one family, $J(a_1,\dots,a_5)=\int\!\!\int D_1^{-a_1}\cdots D_5^{-a_5}$.</p>
+  <p>Between spinors, $\Gamma^\mu=(F_1+F_2)\gamma^\mu-F_2\,p^\mu$ by the Gordon identity. Two traces isolate $F_2(0)$:</p>
+  $$V=p_\mu\,\mathrm{Tr}\big[(\sp{}+1)\Gamma^\mu(\sp{}+1)\big]_{q=0},\qquad G=(g^{\rho\nu}-p^\rho p^\nu)\,\frac{\partial}{\partial q^\rho}\mathrm{Tr}\big\{[\gamma_\nu,\gamma_\mu](\sp{}_2+1)\Gamma^\mu(\sp{}_1+1)\big\}_{q=0}$$
+  $$F_2(0)=-\frac1{d-2}\Big[\frac{G}{8(d-1)}+\frac{(d-1)\,V}{8}\Big],\qquad F_1(0)=\frac V8$$
+  <p>Check of the projector: $\Gamma^\mu=\gamma^\mu$ gives $F_2=0$, $F_1=1$, and $\Gamma^\mu=p^\mu$ gives $F_2=-1$, as the Gordon form requires. The traces are in <code>amplitudes.frm</code>; for IIc they produce 45 distinct scalar integrals after scaleless ones are dropped and the symmetry $k\leftrightarrow l$ is used.</p>
+</section>
+
+<section id="oneloop">
+  <h2>3. One loop</h2>
+  <h3>Schwinger's term</h3>
+  <ol class="steps">
+    <li><p>Introduce Feynman parameters $x$ and $y$ for the two electrons and $z=1-x-y$ for the photon, and shift $k=l+x\,p_1+y\,p_2$. For $q\to0$ the denominator is $(l^2-(1-z)^2)^3$.</p></li>
+    <li><p>Use $\sp{}_1=\sp{}_2-\sq{}$ and the Dirac equation on the outer spinors:</p>
+      $$\bar u_2(\sp{}_1-x\sp{}_1-y\sp{}_2)=\bar u_2\big[z-(1-x)\sq{}\big],\qquad (\sp{}_2-x\sp{}_1-y\sp{}_2)u_1=\big[z+(1-y)\sq{}\big]u_1$$</li>
+    <li><p>With $\gamma^\alpha\sa{}\gamma^\mu\sb{}\gamma_\alpha=-2\sb{}\gamma^\mu\sa{}$, the symmetry $x\leftrightarrow y$ and $[\gamma^\mu,\sq{}]=4p^\mu-4\gamma^\mu$ between spinors, the coefficient of $p^\mu$ is</p>
+      $$-4z(1+z)+8z=4z(1-z)$$</li>
+    <li><p>The integral over $l$ of $2/(l^2-\Delta)^3$ is $-1/\Delta$, and the interval of $x$ at fixed $z$ has length $1-z$:</p>
+      $$F_2^{(1)}(0)=\frac{\alpha}{4\pi}\int_0^1(1-z)\,\frac{4z(1-z)}{(1-z)^2}\,dz=\frac{\alpha}{4\pi}\int_0^1 4z\,dz=\frac{\alpha}{2\pi}$$</li>
+  </ol>
+  <h3>What the two-loop graphs need</h3>
+  <p>The counterterms multiply poles, so the next order in $\varepsilon$ is required. In units of $\alpha/4\pi$:</p>
+  $$F_2^{(1)}=2+8\varepsilon+O(\varepsilon^2),\qquad L=\frac1\varepsilon+4+2\ln\frac{\lambda^2}{m^2},\qquad \delta m=\frac3\varepsilon+4,\qquad F_2^{[\delta m]}=2+2\varepsilon+O(\varepsilon^2)$$
+  <p>$L=F_1^{(1)}(0)$ is the vertex on the mass shell, $\delta m$ the on-shell self-energy, and $F_2^{[\delta m]}$ the one-loop triangle with a unit insertion on one internal electron line. Section 8 recovers $L$ independently.</p>
+</section>
+
+<section id="reduction">
+  <h2>4. Reduction and the elementary integrals</h2>
+  <p>For every choice of exponents, $\int\!\int\partial_{k,l}\cdot\{k,l,p\}\,(\cdots)=0$ gives six linear relations between the $J$. Solving them for increasing complexity (Laporta's algorithm), with exact rational functions of $d$, expresses each graph through few integrals. The natural third one is the sunset with three massive lines. An exact relation trades it for $N$, which is finite and is needed only at $d=4$.</p>
+  $$T=J(0,1,0,1,0),\qquad S=J(1,0,1,1,0),\qquad N=J(1,1,1,1,1)$$
+  $$F_2^{\rm IIc,\,bare}=c_T\,T+c_S\,S+c_N\,N$$
+  <div class="wide">$$\begin{aligned}
+  c_T&=\tfrac{(d-2)\left(12d^7-291d^6+2899d^5-15274d^4+45430d^3-74664d^2+59928d-15680\right)}{4(d-1)(d-3)(d-5)(3d-8)(3d-10)}\\[3pt]
+  c_S&=-\tfrac{d^6-33d^5+394d^4-2307d^3+7167d^2-11366d+7264}{2(d-1)(d-3)(2d-7)}\\[3pt]
+  c_N&=\tfrac{4\left(d^6-32d^5+371d^4-2106d^3+6302d^2-9524d+5728\right)}{(d-1)(3d-8)(3d-10)},\qquad c_N(4)=-\tfrac83
+  \end{aligned}$$</div>
+  <h3>T and S</h3>
+  <ol class="steps">
+    <li><p>With Feynman parameters, one formula covers all one-loop integrals, for any powers:</p>
+      $$\int\!\frac{d^dk}{i\pi^{d/2}}\,\frac{1}{(-k^2)^a\,(2p\cdot k-k^2)^b}=\frac{\Gamma(a+b-\frac d2)\,\Gamma(d-2a-b)}{\Gamma(b)\,\Gamma(d-a-b)}$$</li>
+    <li><p>For $a=0$, $b=1$ it gives $-\Gamma(-1+\varepsilon)$. In $T$ the two loops separate after the shift $k+l\to l$, so $T=\Gamma(-1+\varepsilon)^2$.</p></li>
+    <li><p>In $S$ the two photons form a massless bubble, a pure power of the momentum $r=k+l$ that crosses it:</p>
+      $$\int\!\frac{d^dl}{i\pi^{d/2}}\frac{1}{l^2\,(r-l)^2}=\frac{\Gamma(\varepsilon)\,\Gamma(1-\varepsilon)^2}{\Gamma(2-2\varepsilon)}\,(-r^2)^{-\varepsilon}$$</li>
+    <li><p>The second loop is step 1 with $a=\varepsilon$, $b=1$:</p>
+      $$S=-\frac{\Gamma(\varepsilon)\,\Gamma(1-\varepsilon)^2\,\Gamma(-1+2\varepsilon)\,\Gamma(3-4\varepsilon)}{\Gamma(2-2\varepsilon)\,\Gamma(3-3\varepsilon)}$$</li>
+  </ol>
+</section>
+
+<section id="constant">
+  <h2>5. The constant N</h2>
+  <p>$N$ at $d=4$ is the only non-elementary integral. The claim is $-N=\pi^2\ln2-\tfrac32\zeta(3)=5.038003109\ldots$ Each step below is also checked numerically in <code>constant.py</code>.</p>
+  <ol class="steps">
+    <li><p>With two loops and five denominators in four dimensions, the Feynman-parameter integrand is $1/(U\,F)$. Set the fourth parameter to 1 and $P=x_1+x_2+1$, $Q=x_3+x_5+1$, $a=x_2+1$, $b=x_5+1$. Then $U=PQ-1$, $F=Qa^2-2ab+Pb^2$ and</p>
+      $$-N=\int_1^\infty\!\!\int_1^\infty\!\frac{dP\,dQ}{PQ-1}\int_1^P\!\!da\int_1^Q\!\!db\;\frac{1}{Qa^2-2ab+Pb^2}$$</li>
+    <li><p>Substitute $P=a/x'$, $Q=b/y'$, then $A=a/y'$, $B=b/x'$. The integrand depends on $A$ and $B$ alone, and the other two integrations give $\ln A$ and $\ln B$. With $x=1/A$, $y=1/B$:</p>
+      $$-N=\int_0^1\!\!\int_0^1\!\frac{\ln x\,\ln y}{(1-xy)(x+y-2xy)}\,dx\,dy$$</li>
+    <li><p>Split in partial fractions in $y$, using $x\,(x+(1-2x)y)+(1-2x)(1-xy)=(1-x)^2$ and $\int_0^1\frac{c\ln y}{1-cy}dy=-\mathrm{Li}_2(c)$:</p>
+      $$-N=\int_0^1\frac{\ln x}{(1-x)^2}\,g(x)\,dx,\qquad g(x)=\mathrm{Li}_2\Big(2-\frac1x\Big)-\mathrm{Li}_2(x)$$</li>
+    <li><p>Integrate by parts with $h=\ln(1-x)+\frac{x\ln x}{1-x}$, for which $h'=\frac{\ln x}{(1-x)^2}$. The boundary terms vanish because $h(0)=0$ and $g(1)=0$. Write $a=\ln x$ and $b=\ln(1-x)$ from here on:</p>
+      $$-N=-\int_0^1 g'h\,dx,\qquad g'=\frac{2b-a}{x}+\frac{2(a-b)}{2x-1}$$</li>
+    <li><p>Expand the product, using $\frac{x}{(2x-1)(1-x)}=\frac1{2x-1}+\frac1{1-x}$:</p>
+      $$g'h=\frac{2b^2-ab}{x}+\frac{2ab-a^2}{1-x}+\frac{2a(a-b)}{1-x}+\frac{2(a^2-b^2)}{2x-1}$$</li>
+    <li><p>The first three pieces follow from $\int_0^1\frac{\ln^2(1-x)}{x}=2\zeta(3)$, $\int_0^1\frac{\ln x\ln(1-x)}{x}=\zeta(3)$ and $x\to1-x$. They give $3\zeta(3)$, $0$ and $2\zeta(3)$.</p></li>
+    <li><p>In the fourth, $x\to1-x$ exchanges $a$ and $b$ and flips the sign of $2x-1$. The inversion formula gives $\mathrm{Re}\,\mathrm{Li}_3(2)=\frac{\pi^2}4\ln2+\frac78\zeta(3)$, so</p>
+      $$\int_0^1\!\frac{2(a^2-b^2)}{2x-1}\,dx=4\,\mathrm{PV}\!\!\int_0^1\!\frac{\ln^2x}{2x-1}\,dx=-4\,\mathrm{Re}\,\mathrm{Li}_3(2)=-\pi^2\ln2-\frac72\zeta(3)$$</li>
+    <li><p>Add the four pieces:</p>
+      $$-N=-\Big[3\zeta(3)+0+2\zeta(3)-\pi^2\ln2-\tfrac72\zeta(3)\Big]=\pi^2\ln2-\tfrac32\zeta(3)$$</li>
+  </ol>
+</section>
+
+<section id="iic">
+  <h2>6. IIc</h2>
+  <ol class="steps">
+    <li><p>Expand $c_TT+c_SS+c_NN$ in $\varepsilon$. The double poles of $T$ and $S$ cancel:</p>
+      $$F_2^{\rm bare}=\frac2\varepsilon-\frac{19}{3}+\frac{4\pi^2}{9}+\frac83\Big(\pi^2\ln2-\frac32\zeta(3)\Big)$$</li>
+    <li><p>The inner vertex must be subtracted at its on-shell value $L$. The term $8\varepsilon$ of the one-loop graph multiplies the pole and counts:</p>
+      $$L\,F_2^{(1)}=\Big(\frac1\varepsilon+4+2\ln\frac{\lambda^2}{m^2}\Big)(2+8\varepsilon)=\frac2\varepsilon+16+4\ln\frac{\lambda^2}{m^2}$$</li>
+    <li><p>The poles cancel, with no parameter left to choose:</p>
+      $$F_2^{\rm bare}-L\,F_2^{(1)}=-4\ln\frac{\lambda^2}{m^2}-\frac{67}{3}+\frac{4\pi^2}{9}+\frac83\pi^2\ln2-4\zeta(3)$$</li>
+    <li><p>Multiply by 2 for the mirror graph and by $\tfrac1{16}$ to pass from $(\alpha/4\pi)^2$ to $(\alpha/\pi)^2$:</p>
+      $$\mathrm{IIc}=-\frac12\ln\frac{\lambda^2}{m^2}-\frac{67}{24}+\frac{\pi^2}{18}+\frac{\pi^2}{3}\ln2-\frac12\zeta(3)$$</li>
+  </ol>
+</section>
+
+<section id="iid">
+  <h2>7. IId and the infrared cancellation</h2>
+  <ol class="steps">
+    <li><p>The bare graph reduces to $T$ and $S$ only, so it contains neither $\ln2$ nor $\zeta(3)$:</p>
+      $$F_2^{\rm bare,\,IId}=\frac4\varepsilon+\frac53-\frac{4\pi^2}{9}$$</li>
+    <li><p>The renormalised self-energy is $\Sigma-\delta m-(\sp{}-1)\Sigma'(1)$. By the Ward identity $\Sigma'(1)=-L$. The factor $(\sp{}-1)$ cancels one propagator and leaves the one-loop graph.</p></li>
+    <li><p>The mass counterterm gives $\delta m\,F_2^{[\delta m]}=\big(\frac3\varepsilon+4\big)(2+2\varepsilon)=\frac6\varepsilon+14$.</p></li>
+    <li><p>Collect the three terms. The poles add up to $4-6+2=0$:</p>
+      $$\mathrm{IId}=\frac{2}{16}\Big[\frac4\varepsilon+\frac53-\frac{4\pi^2}9-\frac6\varepsilon-14+\frac2\varepsilon+16+4\ln\frac{\lambda^2}{m^2}\Big]=\frac12\ln\frac{\lambda^2}{m^2}+\frac{11}{24}-\frac{\pi^2}{18}$$</li>
+    <li><p>In the sum the logarithms and the two $\pi^2/18$ cancel:</p>
+      $$\mathrm{IIc}+\mathrm{IId}=-\frac73+\frac{\pi^2}{3}\ln2-\frac12\zeta(3)=-0.653\,998\,963\,627\,425$$</li>
+  </ol>
+</section>
+
+<section id="eq42">
+  <h2>8. Equation 42 and the second route</h2>
+  <p>The inner vertex can be subtracted before the outer integration. The result is finite in four dimensions and has the form of Eq. 42 of the 1950 paper. Write $\Delta$ for its $\Lambda'^2$ and $\Delta_0$ for its $\Lambda_0^2$.</p>
+  <ol class="steps">
+    <li><p>Start from the inner vertex, with $p_1$ on the mass shell and $p_1-k$ off it:</p>
+      $$V_\alpha=\int\frac{d^dl}{i\pi^{d/2}}\,\frac{\gamma^\beta(\sp{}_1-\sk{}-\sl{}+1)\gamma_\alpha(\sp{}_1-\sl{}+1)\gamma_\beta}{(l^2-\lambda^2)\,[(p_1-k-l)^2-1]\,[(p_1-l)^2-1]}$$</li>
+    <li><p>Use Feynman parameters $uv$ and $u(1-v)$, with Jacobian $u$, and shift $l\to l+u\,p_1-uv\,k$:</p>
+      $$\Delta=u^2+2uv(1-u)\,p_1\!\cdot k-uv(1-uv)\,k^2+\lambda^2(1-u)$$</li>
+    <li><p>Integrate over $l$. The part quadratic in $l$ gives a logarithm, the rest $1/\Delta$:</p>
+      $$V_\alpha=\int_0^1\!u\,du\int_0^1\!dv\,\Big\{\Big[\frac{2}{\varepsilon}-4-2\ln\Delta\Big]\gamma_\alpha-\frac{N_\alpha}{\Delta}\Big\}$$
+      $$N_\alpha=\gamma^\beta\big[(1-u)\sp{}_1-(1-uv)\sk{}+1\big]\gamma_\alpha\big[(1-u)\sp{}_1+uv\sk{}+1\big]\gamma_\beta$$</li>
+    <li><p>At $k=0$, between spinors of equal momentum:</p>
+      $$N_\alpha\big|_{k=0}=4\Big(1-u-\frac{u^2}{2}\Big)\gamma_\alpha,\qquad \Delta_0=u^2+\lambda^2(1-u)$$
+      <p>These values give back $L$. The bracket integrates to $\frac1\varepsilon-1$ and the second term to $2\ln\lambda^2+5$, hence $L=\frac1\varepsilon+4+2\ln\lambda^2$, as in section 3.</p></li>
+    <li><p>Subtract. The pole and the constant are the same in both terms and disappear:</p>
+      $$V_\alpha-L\gamma_\alpha=\int_0^1\!u\,du\int_0^1\!dv\,\Big\{-2\ln\frac{\Delta}{\Delta_0}\,\gamma_\alpha-\frac{N_\alpha}{\Delta}+\frac{4(1-u-\frac12u^2)}{\Delta_0}\gamma_\alpha\Big\}$$</li>
+    <li><p>Define $K_\alpha=\tfrac12N_\alpha-2(1-u-\tfrac12u^2)\gamma_\alpha$, which vanishes at $k=0$. Write the logarithm as an integral over $z$ and use $\frac1\Delta-\frac1{\Delta_0}=-\frac{\Delta-\Delta_0}{\Delta\Delta_0}$:</p>
+      $$V_\alpha-L\gamma_\alpha=-2\!\int_0^1\!\!u\,du\!\int_0^1\!\!dv\left\{\frac{K_\alpha}{\Delta}+\gamma_\alpha(\Delta-\Delta_0)\left[\int_0^1\!\frac{dz}{\Delta_0+(\Delta-\Delta_0)z}-\frac{2(1-u-\frac12u^2)}{\Delta\,\Delta_0}\right]\right\}$$
+      <p>This is the form of Eq. 42.</p></li>
+  </ol>
+  <h3>Numerical integration</h3>
+  <p>The expression of step 5 is inserted in the outer loop, projected on $F_2(0)$ with four-dimensional traces (<code>four_dim.frm</code>) and rotated to Euclidean momentum. The photon mass survives only in $\Delta_0$. That part is done by hand and gives $-2\ln\lambda^2-5$ for IIc and $+2\ln\lambda^2+2$ for IId, times the one-loop value 2. The rest is a smooth integral over $K$, the angle, $u$ and $v$, called $E$. For IId the subtracted self-energy is treated the same way.</p>
+  $$\mathrm{IIc}\big|_{\rm finite}=\frac{E_c-10}{8},\qquad \mathrm{IId}\big|_{\rm finite}=\frac{E_d+4}{8}$$
+  <div class="scroll"><table>
+    <thead><tr><th>Grid for IIc</th><th class="num">$E_c$</th><th class="num">IIc</th></tr></thead>
+    <tbody>
+      <tr><td class="num" style="text-align:left">31 × 31 × 31 × 31</td><td class="num">5.4878297800</td><td class="num">−0.5640212775</td></tr>
+      <tr><td class="num" style="text-align:left">51 × 41 × 51 × 41</td><td class="num">5.4878318711</td><td class="num">−0.5640210161</td></tr>
+      <tr><td class="num" style="text-align:left">71 × 61 × 71 × 61</td><td class="num">5.4878324676</td><td class="num">−0.5640209415</td></tr>
+      <tr><td class="num" style="text-align:left">101 × 81 × 101 × 81</td><td class="num">5.4878324692</td><td class="num">−0.5640209413</td></tr>
+      <tr class="hit"><td>Closed form</td><td class="num"></td><td class="num">−0.5640209413</td></tr>
+    </tbody>
+  </table></div>
+  <div class="scroll" style="margin-top:1.4rem"><table>
+    <thead><tr><th>Grid for IId</th><th class="num">$E_d$</th><th class="num">IId</th></tr></thead>
+    <tbody>
+      <tr><td class="num" style="text-align:left">51 × 51 × 51</td><td class="num">−4.7198242074</td><td class="num">−0.0899780259</td></tr>
+      <tr><td class="num" style="text-align:left">101 × 81 × 101</td><td class="num">−4.7198241782</td><td class="num">−0.0899780223</td></tr>
+      <tr class="hit"><td>Closed form</td><td class="num"></td><td class="num">−0.0899780223</td></tr>
+    </tbody>
+  </table></div>
+  <figure class="still"><img src="assets/cloud.png" alt="Cloud of the contributions to IIc in the box K, u, v." width="1296" height="800">
+    <figcaption>The 51 × 41 × 51 × 41 sum for IIc. Each Gaussian is one node in $(K,u,v)$, with the angle summed. Blue contributions add up to 5.847, red ones to −0.359. The interactive version is on the site.</figcaption></figure>
+</section>
+
+<section id="checks">
+  <h2>9. Checks</h2>
+  <ul class="plain">
+    <li>One loop: both routes give $F_2=2$ in units $\alpha/4\pi$.</li>
+    <li>Every pole in $\varepsilon$ cancels in every contribution. <code>derive.py</code> stops if one does not.</li>
+    <li>The two routes share only the Feynman rules, the projector and the hand-made value of the photon-mass term. Regularisation, treatment of the inner loop and integration method are different.</li>
+    <li>As a downstream check, the same code computes the crossed and ladder graphs. With the vacuum polarisation, a direct numerical integral, the seven graphs add up to $C_2=-0.328\,478\,965\,579\,194$, the accepted value. This total is not used anywhere in the derivation.</li>
+    <li>Reference values enter only in part 4 of the output of <code>derive.py</code>, after the results are printed.</li>
+  </ul>
+</section>
+
+<section id="open">
+  <h2>10. What is not established</h2>
+  <ul class="plain">
+    <li>No physicist has reviewed this derivation.</li>
+    <li>The 1957 value was printed in the challenge and known from the start. The code is independent of it, but the calculation was not blind.</li>
+    <li>$K_\nu$ is reconstructed, since the challenge does not define it.</li>
+    <li>The papers of 1950 and 1957 were not consulted directly.</li>
+    <li>The mistake of 1950 has not been located. It differs from the present result by $-\frac{32}3+\frac{61\pi^2}{18}-\frac{17\pi^2}{2}\ln2+\frac{109}4\zeta(3)=-2.612875$. The sample integral of Eq. 60 has not been connected to this route.</li>
+  </ul>
+</section>
+
+<section id="references">
+  <h2>References</h2>
+  <ul class="plain refs">
+    <li>The Mathematical Verification Challenge of Feynman Diagram IIc, 24 November 2026.</li>
+    <li>On quantum-electrodynamics and the magnetic moment of the electron, <em>Phys. Rev.</em> 73, 416 (1948).</li>
+    <li>Fourth-order corrections in quantum electrodynamics and the magnetic moment of the electron, <em>Phys. Rev.</em> 77, 536 (1950).</li>
+    <li>Fourth order magnetic moment of the electron, <em>Helv. Phys. Acta</em> 30, 407 (1957).</li>
+    <li>High-precision calculation of multi-loop Feynman integrals by difference equations, <em>Int. J. Mod. Phys. A</em> 15, 5087 (2000).</li>
+  </ul>
+  <p>Software: FORM 5.0.1, Python 3, sympy 1.14, mpmath 1.3, python-flint 0.9, numpy 2.5.</p>
+</section>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+one loop, F2 in units alpha/4pi (Schwinger: 2): 2.000000000001
+
+IIc: grid (K, angle, u, v), subtracted integral, finite part; the coefficient of Lambda is 2/16*(-2)*2 = -1/2
+   (31, 31, 31, 31)     E = 5.4878297800   IIc = -0.5640212775
+   (51, 41, 51, 41)     E = 5.4878318711   IIc = -0.5640210161
+   (71, 61, 71, 61)     E = 5.4878324676   IIc = -0.5640209415
+   (101, 81, 101, 81)   E = 5.4878324692   IIc = -0.5640209413
+
+IId: grid (K, angle, u), subtracted integral, finite part; the coefficient of Lambda is 2/16*(+2)*2 = +1/2
+   (51, 51, 51)         E = -4.7198242074   IId = -0.0899780259
+   (101, 81, 101)       E = -4.7198241782   IId = -0.0899780223
+   (161, 121, 161)      E = -4.7198241782   IId = -0.0899780223

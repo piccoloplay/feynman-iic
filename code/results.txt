@@ -1,0 +1,43 @@
+Conventions: Feynman gauge, d = 4-2eps, m = 1, on-shell scheme, photon mass lambda, Lambda = ln(lambda^2/m^2)
+One factor Gamma(1+eps) (4 pi mu^2/m^2)^eps per loop is taken out: it drops out of the finite combinations.
+
+1) One loop, units alpha/4pi
+   F2       = 16*epsilon**2 + 8*epsilon + 2   -> a = alpha/2pi
+   L        = 2*Lambda + 4 + 1/epsilon    (on-shell vertex F1(0): counterterm, Z1 = Z2)
+   dm       = 4 + 3/epsilon    (mass counterterm)
+   F2[dm]   = 2    (triangle with one mass insertion)
+
+2) Two loops: exact coefficients of the master integrals in F2(0)
+   T = J(0,1,0,1,0) (tadpole squared), S = J(1,0,1,1,0) (one-mass sunset), N = J(1,1,1,1,1) (finite at d = 4)
+   corner
+       T : (d + (-2)) (12*d^7 + (-291)*d^6 + 2899*d^5 + (-15274)*d^4 + 45430*d^3 + (-74664)*d^2 + 59928*d + (-15680))  /  4 (d + (-3)) (3*d + (-8)) (d + (-1)) (3*d + (-10)) (d + (-5))
+       S : -1 (d^6 + (-33)*d^5 + 394*d^4 + (-2307)*d^3 + 7167*d^2 + (-11366)*d + 7264)  /  2 (2*d + (-7)) (d + (-1)) (d + (-3))
+       N : 4 (d^6 + (-32)*d^5 + 371*d^4 + (-2106)*d^3 + 6302*d^2 + (-9524)*d + 5728)  /  (d + (-1)) (3*d + (-8)) (3*d + (-10))
+       bare F2 = 16*ln2*zeta2 + 8*zeta2/3 - 4*zeta3 - 19/3 + 2/epsilon
+   selfenergy
+       T : (d + (-2)) (d^6 + (-19)*d^5 + 139*d^4 + (-501)*d^3 + 944*d^2 + (-908)*d + 376)  /  8 (d + (-1)) (d + (-3))^2
+       S : (d^4 + (-17)*d^3 + 90*d^2 + (-186)*d + 128)  /  2 (d + (-3)) (d + (-1))
+       bare F2 = -8*zeta2/3 + 5/3 + 4/epsilon
+   ladder
+       T : (d + (-2)) (d^6 + (-21)*d^5 + 187*d^4 + (-901)*d^3 + 2458*d^2 + (-3560)*d + 2104)  /  4 (d + (-1)) (d + (-3))^2
+       S : -1 (2*d^6 + (-49)*d^5 + 483*d^4 + (-2457)*d^3 + 6807*d^2 + (-9740)*d + 5624)  /  (2*d + (-7)) (d + (-1)) (d + (-3))
+       bare F2 = 16*zeta2/3 + 107/3 + 6/epsilon
+   crossed
+       T : (d + (-2)) (3*d^8 + (-99)*d^7 + 1328*d^6 + (-9566)*d^5 + 40536*d^4 + (-102728)*d^3 + 148942*d^2 + (-107036)*d + 24160)  /  2 (3*d + (-8)) (d + (-1)) (3*d + (-10)) (d + (-5)) (d + (-3))^2
+       S : -1 (3*d^6 + (-78)*d^5 + 781*d^4 + (-3967)*d^3 + 10931*d^2 + (-15639)*d + 9144)  /  (2*d + (-7)) (d + (-1)) (d + (-3))
+       N : 8 (d^6 + (-28)*d^5 + 311*d^4 + (-1765)*d^3 + 5421*d^2 + (-8542)*d + 5392)  /  (d + (-1)) (3*d + (-8)) (3*d + (-10))
+       bare F2 = -80*ln2*zeta2 + 104*zeta2/3 + 20*zeta3 + 8/3
+
+3) Renormalised contributions, units (alpha/pi)^2 (the number is the finite part, Lambda removed)
+IIc                                -Lambda/2 + ln2*pi**2/3 + pi**2/18 - zeta3/2 - 67/24   = -0.564020941344682816
+IId                                Lambda/2 - pi**2/18 + 11/24   = -0.0899780222827421455
+IIc + IId                          ln2*pi**2/3 - zeta3/2 - 7/3   = -0.653998963627424961
+IIa (ladder)                       pi**2/18 + 11/48   = 0.777478022282742146
+I (crossed)                        -5*ln2*pi**2/6 + 13*pi**2/36 + 5*zeta3/4 + 1/6   = -0.467645446093613652
+IIe (polarisation, numerical)      0.0156874218591027
+
+4) COMPARISONS: the literature enters only from here on
+   IIc - Petermann 1957                    = 0
+   (IIc + IId) - reference value           = 0
+   Karplus-Kroll 1950 - IIc                = -17*ln2*pi**2/2 + 61*pi**2/18 + 109*zeta3/4 - 32/3 = -2.61287530577
+   C2: sum of the seven graphs             = -0.328478965579194   accepted -0.328478965579194
